@@ -1,0 +1,5 @@
+split,companies,series_a_30m,rate_30m,series_a_24m,file
+dev,3027,233,0.07697390155269243,173,dev_2015_2020.csv
+test,1365,72,0.05274725274725275,62,test_2021_2023_FINAL_ONLY.csv
+quebec_holdout,706,57,0.08073654390934844,44,quebec_holdout_FINAL_ONLY.csv
+live,583,0,,0,live_contenders_2024_2026.csv

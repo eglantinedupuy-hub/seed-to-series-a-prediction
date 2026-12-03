@@ -1,0 +1,67 @@
+column,role,description
+company_id,id,Dealroom company URL (unique key)
+name,id,
+province,split / analysis only (not a feature: Quebec never appears in training),
+region_group,split / analysis only (not a feature: Quebec never appears in training),"Quebec if HQ or founding location is in Quebec, else Rest of Canada"
+hq_city,split / analysis only (not a feature: Quebec never appears in training),
+hq_country,split / analysis only (not a feature: Quebec never appears in training),
+split,split / analysis only (not a feature: Quebec never appears in training),dev 2015-2020 / test 2021-2023 (Rest of Canada); quebec_holdout 2015-2023; live 2024-2026
+cv_eval_year,split / analysis only (not a feature: Quebec never appears in training),"Rolling validation: for fold year Y (2018, 2019, 2020) train on dev rows with seed_year < Y, evaluate on seed_year == Y"
+seed_date,feature - seed round,
+seed_year,feature - seed round,
+seed_month,feature - seed round,
+seed_month_imputed,feature - seed round,1 if Dealroom gave only a year; month set to June
+seed_amount_usd_m,feature - seed round,Seed amount in USD M; undisclosed amounts filled with the median disclosed seed-stage amount of the same year
+seed_amount_disclosed,feature - seed round,"1 if Dealroom discloses the seed amount, 0 if filled with the yearly median"
+previous_round_type,feature - seed round,Round before this seed (from Dealroom; NONE if blank). Known at seed time
+months_since_previous_round,feature - seed round,
+n_rounds_before_seed_in_export,feature - seed round,Rounds >= $100K in the export dated before the seed round
+n_investors,feature - investors at seed,
+has_lead_investor,feature - investors at seed,
+n_inv_vc,feature - investors at seed,Seed investors whose type includes venture_capital (other n_inv_* columns: same logic per type group)
+n_inv_angel,feature - investors at seed,
+n_inv_accelerator,feature - investors at seed,
+n_inv_corporate,feature - investors at seed,
+n_inv_government,feature - investors at seed,
+n_inv_private_equity,feature - investors at seed,
+n_inv_canada,feature - investors at seed,Seed investors headquartered in Canada (n_inv_usa / n_inv_other_country likewise)
+n_inv_usa,feature - investors at seed,
+n_inv_other_country,feature - investors at seed,
+inv_prior_deals_24m_max,feature - investors at seed,"Max, over seed investors, of their rounds in this export in the 24 months before the seed. Understated for 2015-2016 seeds (export starts 2015)"
+inv_prior_deals_24m_mean,feature - investors at seed,
+lead_prior_deals_24m,feature - investors at seed,"Same, for the lead investor(s); 0 if no lead recorded"
+investors,feature - investors at seed,
+lead_investors,feature - investors at seed,
+tagline,feature - text,
+long_description,feature - text,
+industry_1,"feature - company profile (current Dealroom profile, assumed stable)",First Dealroom industry (industry_2 = second; ~20% of companies list two)
+industry_2,"feature - company profile (current Dealroom profile, assumed stable)",
+sub_industry_1,"feature - company profile (current Dealroom profile, assumed stable)",First Dealroom sub-industry (sub_industry_2 = second; 56% have none)
+sub_industry_2,"feature - company profile (current Dealroom profile, assumed stable)",
+client_focus,"feature - company profile (current Dealroom profile, assumed stable)",
+business_models,"feature - company profile (current Dealroom profile, assumed stable)",
+income_streams,"feature - company profile (current Dealroom profile, assumed stable)",
+technologies,"feature - company profile (current Dealroom profile, assumed stable)",
+tags,"feature - company profile (current Dealroom profile, assumed stable)",
+launch_year,"feature - company profile (current Dealroom profile, assumed stable)",
+company_age_at_seed_months,"feature - company profile (current Dealroom profile, assumed stable)",Seed month minus launch month (January when the launch month is unknown; launch after the seed is treated as launch at the seed date)
+n_founders,"feature - VERIFY first (founder profile may reflect today, not seed)",
+any_serial_founder,"feature - VERIFY first (founder profile may reflect today, not seed)",
+any_technical_founder,"feature - VERIFY first (founder profile may reflect today, not seed)",
+any_business_founder,"feature - VERIFY first (founder profile may reflect today, not seed)",
+ethics_n_female_founders,ethics analysis only - never a feature,
+ethics_gender_known,ethics analysis only - never a feature,
+seed_std_label,not a feature - how the seed round was identified (EDA only),"Dealroom standardised label of the seed round (PRE-SEED, MICRO-SEED, SEED, ...; UNLABELLED if blank)"
+seed_round_type,not a feature - how the seed round was identified (EDA only),
+seed_stage_source,not a feature - how the seed round was identified (EDA only),"Why this round counts as a seed (disclosed SEED, Early/Late VC with a seed label, or blank Early/Late VC under $3M)"
+label_series_a_30m,label,MAIN LABEL. 1 = a Series A-or-later round (disclosed Series A-G or Growth equity; Early/Late VC with a SERIES label; blank Early/Late VC of $3M+) within 30 months of the seed. Empty for live contenders
+label_series_a_24m,label,Comparison label: same with a 24-month window
+label_broad_30m,label,"Sensitivity label: 30 months, also counting blank Early/Late VC rounds with undisclosed amounts"
+months_to_series_a,label,Months from seed to first Series A+ round (any time); empty if none. Leaks the outcome
+post_first_series_a_round,"analysis only - happened after seed, never a feature",
+post_next_round_type_dealroom,"analysis only - happened after seed, never a feature",
+post_company_status,"analysis only - happened after seed, never a feature",
+post_closing_year,"analysis only - happened after seed, never a feature",
+post_is_exited,"analysis only - happened after seed, never a feature",
+post_exit_types,"analysis only - happened after seed, never a feature",
+provisional_series_a_so_far,"analysis only - happened after seed, never a feature",Live contenders only: 1 if a Series A+ round is already recorded

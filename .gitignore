@@ -1,0 +1,24 @@
+# Dealroom data is licensed: never commit the raw exports or anything built from them
+*.xlsx
+*.xls
+*.zip
+data/*.csv
+data/embeddings/
+*.npz
+*.npy
+
+# Keep the documentation files that hold no company-level data
+!data/data_dictionary.csv
+!data/split_summary.csv
+
+# Local copy of the notebook with all outputs (includes company names and descriptions)
+*_with_outputs.ipynb
+
+# Scratch and tool folders
+_preview/
+.ipynb_checkpoints/
+__pycache__/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
